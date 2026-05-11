@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحدي الواقع - مازن محمد محروس</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Scripts -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        .btn-shadow {
+            box-shadow: 0 8px 0px 0px rgba(0,0,0,1);
+        }
+        .btn-shadow:active {
+            box-shadow: 0 2px 0px 0px rgba(0,0,0,1);
+            transform: translateY(6px);
+        }
+    </style>
+</head>
+<body class="bg-[#FF6321]">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useMemo } = React;
+        const { motion, AnimatePresence } = window.Motion;
+
+        // الأيقونات من Lucide
+        const Icon = ({ name, className }) => {
+            useEffect(() => {
+                lucide.createIcons();
+            }, [name]);
+            return <i data-lucide={name} className={className}></i>;
+        };
+
+        const INITIAL_CHALLENGES = [
+            { id: '1', text: 'أحضر سيارة لونها أحمر (لعبة أو حقيقية)' },
+            { id: '2', text: 'أول شخص يسوي كيكة (أو أي حلى بسيط)' },
+            { id: '3', text: 'صور شيء لونه أصفر من حولك' },
+            { id: '4', text: 'قلد صوت القطة' },
+            { id: '5', text: 'أحضر ملعقة خشبية من المطبخ' },
+            { id: '6', text: 'قف على رجل واحدة' },
+            { id: '7', text: 'قل "أنا أحب التحديات" 5 مرات بسرعة وبدون خطأ' },
+            { id: '8', text: 'ابحث عن شيء قديم جداً في منزلك وصوره' },
+            { id: '9', text: 'حاول لمس أنفك بلسانك' },
+            { id: '10', text: 'أحضر أبعد شيء تراه الآن في الغرفة' },
+            { id: '11', text: 'ارسم شكل قلب على ورقة باستخدام يدك غير المسيطرة' },
+            { id: '12', text: 'أحضر جوربين بلونين مختلفين والبسهما' },
+            { id: '13', text: 'جد شيئاً في الغرفة يبدأ بحرف "س"' },
+            { id: '14', text: 'قم بعمل 10 ضغطات (Push-ups)' },
+            { id: '15', text: 'اختر كتاباً واقرأ أول جملة في الصفحة 20 بصوت عالٍ' },
+            { id: '16', text: 'أحضر كوب ماء وامنحه لشخص آخر' },
+            { id: '17', text: 'ابحث عن عملة معدنية' },
+            { id: '18', text: 'رتب 3 أشياء في الغرفة حسب طولها' },
+            { id: '19', text: 'اصنع طائرة ورقية واجعلها تطير' },
+            { id: '20', text: 'البس قبعة أو أي شيء يوضع على الرأس' },
+            { id: '25', text: 'صفق 20 مرة' },
+        ];
+
+        function App() {
+            const [screen, setScreen] = useState('home');
+            const [challenges, setChallenges] = useState(INITIAL_CHALLENGES);
+            const [currentIndex, setCurrentIndex] = useState(0);
+
+            const currentChallenge = challenges[currentIndex];
+
+            const nextChallenge = () => {
+                if (currentIndex < challenges.length - 1) {
+                    setCurrentIndex(prev => prev + 1);
+                } else {
+                    setCurrentIndex(0); // إعادة التدوير
+                }
+            };
+
+            return (
+                <div className="min-h-screen text-black flex flex-col items-center justify-center relative overflow-hidden">
+                    <AnimatePresence mode="wait">
+                        {screen === 'home' && (
+                            <motion.div
+                                key="home"
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, scale: 0.9 }}
+                                className="flex flex-col items-center text-center p-6 w-full max-w-md"
+                            >
+                                <motion.div 
+                                    animate={{ rotate: [0, 5, -5, 0] }}
+                                    transition={{ repeat: Infinity, duration: 4 }}
+                                    className="w-24 h-24 bg-black rounded-3xl flex items-center justify-center mb-8 shadow-2xl"
+                                >
+                                    <Icon name="trophy" className="text-[#FF6321] w-12 h-12" />
+                                </motion.div>
+                                <h1 className="text-6xl font-black mb-4 tracking-tighter">تحدي الواقع</h1>
+                                <p className="text-xl font-medium mb-12 opacity-80">تحديات مجنونة ومبتكرة</p>
+
+                                <div className="space-y-4 w-full">
+                                    <button
+                                        onClick={() => setScreen('challenge')}
+                                        className="w-full bg-black text-white px-8 py-5 rounded-2xl font-bold text-2xl flex items-center justify-center gap-3 active:scale-95 transition-all btn-shadow"
+                                    >
+                                        <Icon name="play" className="w-6 h-6 fill-current" />
+                                        ابدأ التحدي
+                                    </button>
+
+                                    <button
+                                        onClick={() => setScreen('settings')}
+                                        className="w-full bg-white/20 hover:bg-white/30 px-8 py-5 rounded-2xl font-bold text-xl flex items-center justify-center gap-3 backdrop-blur-md transition-all border-2 border-black/10"
+                                    >
+                                        <Icon name="settings" className="w-6 h-6" />
+                                        الإعدادات
+                                    </button>
+                                </div>
+                            </motion.div>
+                        )}
+
+                        {screen === 'challenge' && (
+                            <motion.div
+                                key="challenge"
+                                initial={{ opacity: 0, x: 100 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                exit={{ opacity: 0, x: -100 }}
+                                className="flex flex-col min-h-screen p-6 w-full max-w-md"
+                            >
+                                <header className="flex justify-between items-center mb-16 pt-4">
+                                    <button 
+                                        onClick={() => setScreen('home')}
+                                        className="p-3 bg-white/20 rounded-xl hover:bg-white/30 transition-all border-2 border-black/5"
+                                    >
+                                        <Icon name="arrow-left" className="w-6 h-6" />
+                                    </button>
+                                    <div className="bg-black text-white px-4 py-2 rounded-full font-bold text-sm">
+                                        تحدي {currentIndex + 1}
+                                    </div>
+                                </header>
+
+                                <div className="flex-1 flex flex-col items-center justify-center">
+                                    <AnimatePresence mode="wait">
+                                        <motion.div
+                                            key={currentChallenge.id}
+                                            initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
+                                            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                                            exit={{ opacity: 0, scale: 1.2, rotate: 5 }}
+                                            className="bg-white rounded-[2.5rem] p-10 shadow-2xl w-full border-4 border-black text-center relative"
+                                        >
+                                            <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-20 h-20 bg-[#FF6321] rounded-2xl flex items-center justify-center border-4 border-black rotate-12">
+                                                <Icon name="sparkles" className="w-10 h-10 text-white" />
+                                            </div>
+                                            <p className="text-xs font-black uppercase tracking-[0.2em] text-[#FF6321] mb-6 mt-4">التحدي القادم</p>
+                                            <h2 className="text-4xl font-black leading-tight mb-4">
+                                                {currentChallenge.text}
+                                            </h2>
+                                        </motion.div>
+                                    </AnimatePresence>
+                                </div>
+
+                                <footer className="mt-16 grid grid-cols-2 gap-4 pb-8">
+                                    <button
+                                        onClick={nextChallenge}
+                                        className="bg-white/20 py-5 rounded-2xl font-bold text-lg border-2 border-black flex items-center justify-center gap-2 active:scale-95 transition-all"
+                                    >
+                                        تخطي
+                                        <Icon name="skip-forward" className="w-5 h-5" />
+                                    </button>
+                                    <button
+                                        onClick={nextChallenge}
+                                        className="bg-black text-white py-5 rounded-2xl font-bold text-lg flex items-center justify-center gap-2 active:scale-95 transition-all btn-shadow"
+                                    >
+                                        التحدي التالي
+                                        <Icon name="chevron-right" className="w-5 h-5" />
+                                    </button>
+                                </footer>
+                            </motion.div>
+                        )}
+
+                        {screen === 'settings' && (
+                            <motion.div
+                                key="settings"
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                exit={{ opacity: 0, scale: 0.9 }}
+                                className="flex flex-col min-h-screen p-6 w-full max-w-md"
+                            >
+                                <header className="flex justify-between items-center mb-12 pt-4">
+                                    <h2 className="text-4xl font-black">الإعدادات</h2>
+                                    <button onClick={() => setScreen('home')} className="p-3 bg-black text-white rounded-xl">
+                                        <Icon name="x" className="w-6 h-6" />
+                                    </button>
+                                </header>
+
+                                <div className="space-y-6">
+                                    <div className="bg-white/20 p-8 rounded-[2rem] border-2 border-black/10 backdrop-blur-md">
+                                        <h3 className="text-xl font-bold mb-2">تصميم وتطوير</h3>
+                                        <p className="text-3xl font-black text-black">مازن محمد محروس</p>
+                                    </div>
+
+                                    <div className="bg-white/20 p-8 rounded-[2rem] border-2 border-black/10 backdrop-blur-md">
+                                        <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
+                                            <Icon name="info" className="w-5 h-5" />
+                                            عن اللعبة
+                                        </h3>
+                                        <p className="text-black/70 leading-relaxed font-medium">
+                                            لعبة تحديات تفاعلية تهدف لإخراجك من العالم الرقمي إلى العالم الواقعي مع أصدقائك. نفذ التحدي واستمتع باللحظة!
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <p className="mt-auto text-center opacity-30 font-bold tracking-widest text-sm py-8 uppercase">
+                                    Alpha Version • 2024
+                                </p>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
